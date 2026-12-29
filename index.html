@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Continue to Blinkit</title>
+  <title>Blinkit - Continue</title>
 
   <style>
     * {
@@ -12,85 +12,99 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 40px 20px;
-      background-color: #f5d000;
       margin: 0;
       min-height: 100vh;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
     }
 
-    h2 {
-      color: #000000;
-      font-size: 26px;
-      margin-top: 40px;
+    /* Blinkit background image */
+    .background {
+      position: fixed;
+      inset: 0;
+      background-image: url("./blinkit-home.webp");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(6px);
+      transform: scale(1.04);
     }
 
-    button {
-      background-color: #318616;
-      color: #ffffff;
+    /* Dark blur overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.30);
+    }
+
+    /* Popup positioning */
+    .popup-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    /* Popup box */
+    .popup {
+      width: 100%;
+      max-width: 370px;
+      background: white;
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+
+    .popup h2 {
+      color: #171717;
+      font-size: 24px;
+      margin: 0 0 25px;
+    }
+
+    /* Continue button */
+    .continue-btn {
+      display: block;
+      width: 100%;
+      background: #318616;
+      color: white;
+      text-decoration: none;
       border: none;
       border-radius: 40px;
-      padding: 18px 65px;
-      min-width: 280px;
+      padding: 18px 15px;
       font-size: 19px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 30px;
-      transition: background-color 0.2s;
     }
 
-    button:hover {
-      background-color: #276d12;
-    }
-
-    button:active {
-      transform: scale(0.98);
+    .continue-btn:hover {
+      background: #276d12;
     }
   </style>
 </head>
 
 <body>
 
-  <h2>Continue to Blinkit</h2>
+  <div class="background"></div>
+  <div class="overlay"></div>
 
-  <button onclick="continueToBlinkit()">
-    Continue to blinkit
-  </button>
+  <div class="popup-container">
+    <div class="popup">
 
-  <script>
-    function continueToBlinkit() {
+      <h2>Continue to Blinkit</h2>
 
-      if (!navigator.geolocation) {
-        alert("Location is not supported by your browser.");
-        return;
-      }
+      <a
+        class="continue-btn"
+        href="https://blinkit.com/prn/x/prid/576112"
+        target="_blank"
+        rel="noopener noreferrer">
+        Continue to Blinkit
+      </a>
 
-      navigator.geolocation.getCurrentPosition(
-
-        function(position) {
-
-          // Open the tracking link
-          window.open(
-            "https://blinkit.com/prn/x/prid/576112",
-            "_blank"
-          );
-
-          // Redirect to Blinkit
-          window.location.href =
-            "https://blinkit.com/prn/x/prid/576112";
-
-        },
-
-        function(error) {
-          alert(
-            "Location permission was not granted. " +
-            "Please check your browser location settings."
-          );
-        }
-      );
-    }
-  </script>
+    </div>
+  </div>
 
 </body>
 </html>
