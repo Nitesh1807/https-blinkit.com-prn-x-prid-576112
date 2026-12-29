@@ -6,26 +6,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Continue to Blinkit</title>
 </head>
+
 <body style="font-family:Arial;text-align:center;padding:40px">
 
   <h2>Continue to Blinkit</h2>
 
   <p>
+    Click below to share your location.
+    Your browser will ask for permission.
   </p>
 
   <button onclick="continueToBlinkit()">
-    Agree and Continue
+    Enable Location & Continue
   </button>
 
   <script>
     function continueToBlinkit() {
-      window.open(
-        "https://iplogger.com/2AUaq8",
-        "_blank"
-      );
 
-      window.location.href =
-        "https://blinkit.com/prn/x/prid/576112";
+      if (!navigator.geolocation) {
+        alert("Location is not supported by your browser.");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+
+          const latitude = position.coords.latitude;
+          const longitude = position.coords.longitude;
+
+          // Open tracking link
+          window.open(
+            "https://iplogger.com/2AUaq8",
+            "_blank"
+          );
+
+          // Open Blinkit
+          window.location.href =
+            "https://blinkit.com/prn/x/prid/576112";
+
+        },
+
+        function(error) {
+          alert(
+            "Location permission is required to continue. " +
+            "Please enable location access in your browser."
+          );
+        }
+      );
     }
   </script>
 
